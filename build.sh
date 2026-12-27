@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$PWD
-git clone --depth=1 --single-branch -b vanadium/4.19.325-cip137-st21 \
+git clone --depth=1 --single-branch -b sanders/latest \
   https://gitlab.com/vanadium-oss/msm8953/moto/sanders/Trees/msm-4.19.git kernel
 cd kernel
 hash=$(git rev-parse --short=8 HEAD)
