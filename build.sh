@@ -29,6 +29,8 @@ export KBUILD_BUILD_USER=vanadium KBUILD_BUILD_HOST=sanders
 make O=out vendor/sanders_defconfig
 if [[ ${OVERCLOCK:-false} == true ]]; then
   scripts/config --file out/.config -e SANDERS_OVERCLOCK
+else
+  scripts/config --file out/.config -d SANDERS_OVERCLOCK
 fi
 if [[ ${SKSU:-false} == true ]]; then
   scripts/config --file out/.config -e KSU
