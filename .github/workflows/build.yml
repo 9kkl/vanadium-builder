@@ -1,8 +1,15 @@
 name: Vanadium Sanders
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
+    inputs:
+      overclock:
+        description: Experimental CPU/GPU overclock
+        type: boolean
+        default: false
+      sksu:
+        description: Include sKernelSU
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +28,9 @@ jobs:
           sudo apt-get install -y bc bison flex libelf-dev libssl-dev clang llvm lld device-tree-compiler gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi zip
       - name: Build Sanders kernel and package AnyKernel3
         id: kernel
+        env:
+          OVERCLOCK: ${{ inputs.overclock }}
+          SKSU: ${{ inputs.sksu }}
         run: bash build.sh
       - uses: actions/upload-artifact@v7
         with:
